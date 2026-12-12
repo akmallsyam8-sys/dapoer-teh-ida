@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAPOER Tradisional Teh Ida — Kue Khas Cimande</title>
+  <meta name="description" content="Dodol, balapulang, kue cincin, geplak, wajit aneka rasa buah, dan jamu kunyit asem. Kue tradisional khas Cimande buatan Teh Ida.">
+
+  <!-- Font dari Google Fonts: Fraunces (judul) + Jost (teks biasa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Semua tampilan ada di file CSS ini -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVIGASI ===================== -->
+  <header class="header" id="header">
+    <div class="container header__isi">
+      <a href="#beranda" class="logo">
+        <svg class="logo__ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C10 3 4 9 4 17c0 1.5.3 2.8.8 4C14 21 20 14 20 3z"/><path class="logo__urat" d="M5 21C8 15 12 11 17 7"/></svg>
+        <span class="logo__teks">
+          <span class="logo__kecil">Dapoer Tradisional</span>
+          <span class="logo__besar">Teh Ida</span>
+        </span>
+      </a>
+
+      <!-- Tombol menu untuk HP (garis tiga) -->
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Menu utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#menu">Menu</a>
+        <a href="#wajit">Wajit</a>
+        <a href="#jamu">Jamu</a>
+        <a href="#pesan">Cara Pesan</a>
+        <a href="#alamat">Alamat</a>
+        <a href="#pesan" class="btn btn--kecil buka-wa">Pesan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO (BAGIAN PALING ATAS) ===================== -->
+    <section class="hero" id="beranda">
+
+      <!-- Tulisan raksasa yang berjalan di latar belakang -->
+      <div class="hero__latar" aria-hidden="true">
+        <div class="marquee">
+          <span>Dapoer Teh Ida · Kue Khas Cimande · </span>
+          <span>Dapoer Teh Ida · Kue Khas Cimande · </span>
+        </div>
+      </div>
+
+      <!-- Hiasan melayang: daun, cengkeh, bunga lawang, irisan kunyit -->
+      <div class="hiasan hiasan--1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 3C10 3 4 9 4 17c0 1.5.3 2.8.8 4C14 21 20 14 20 3z" fill="#7FB34A"/><path d="M5 21C8 15 12 11 17 7" stroke="#4E7A3A" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="hiasan hiasan--2" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12,1 13.7,7.8 19.8,4.2 16.2,10.3 23,12 16.2,13.7 19.8,19.8 13.7,16.2 12,23 10.3,16.2 4.2,19.8 7.8,13.7 1,12 7.8,10.3 4.2,4.2 10.3,7.8" fill="#9C4F28"/><circle cx="12" cy="12" r="2.6" fill="#C77A45"/></svg></div>
+      <div class="hiasan hiasan--3" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#F2B035" stroke="#D98E1F" stroke-width="1.5"/><circle cx="12" cy="12" r="6" fill="none" stroke="#E39B2D" stroke-width="1" stroke-dasharray="2 2"/></svg></div>
+      <div class="hiasan hiasan--4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 3C10 3 4 9 4 17c0 1.5.3 2.8.8 4C14 21 20 14 20 3z" fill="#8DBF45"/><path d="M5 21C8 15 12 11 17 7" stroke="#4E7A3A" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="hiasan hiasan--5" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="10.6" y="9" width="2.8" height="14" rx="1.4" fill="#8A4B2A"/><circle cx="12" cy="6.5" r="3.6" fill="#8A4B2A"/></svg></div>
+
+      <div class="container hero__isi">
+
+        <!-- KIRI: judul utama + teks produk yang berganti -->
+        <div class="hero__teks">
+          <p class="kicker">Kue tradisional khas Cimande</p>
+          <h1 class="hero__judul">DAPOER Tradisional <em>Teh Ida</em></h1>
+
+          <!-- Teks per produk. JavaScript hanya memindahkan class "aktif". -->
+          <div class="slide-teks">
+            <div class="slide-teks__item aktif" data-slide="0">
+              <h2>Wajit Aneka Rasa Buah</h2>
+              <p>Original, sirsak, tomat, nanas, durian, dan rasa lainnya. Dibungkus satu per satu, warna-warni, cocok untuk hantaran.</p>
+            </div>
+            <div class="slide-teks__item" data-slide="1">
+              <h2>Kue Cincin</h2>
+              <p>Kue bulat yang tengahnya bolong, digoreng sampai cokelat keemasan. Teman ngeteh sore yang selalu dicari.</p>
+            </div>
+            <div class="slide-teks__item" data-slide="2">
+              <h2>Wajit Original</h2>
+              <p>Rasa aslinya manis legit, dibungkus kertas satu per satu. Pas untuk suguhan tamu dan oleh-oleh khas Cimande.</p>
+            </div>
+            <div class="slide-teks__item" data-slide="3">
+              <h2>Jamu Kunyit Asem</h2>
+              <p>Minuman kuning segar dari kunyit dan asam jawa, dikemas dalam botol siap minum.</p>
+            </div>
+          </div>
+
+          <div class="hero__tombol">
+            <a href="#pesan" class="btn btn--utama buka-wa">
+              Pesan Sekarang
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#menu" class="btn btn--garis">Lihat Menu</a>
+          </div>
+        </div>
+
+        <!-- TENGAH: foto tampah yang melayang dan berputar pelan -->
+        <div class="hero__visual">
+          <div class="hero__matahari" aria-hidden="true"></div>
+          <div class="hero__cincin" aria-hidden="true"></div>
+          <div class="tampah">
+            <img class="tampah__foto aktif" data-slide="0" src="img/wajit-aneka-rasa.jpg" alt="Wajit warna hijau, merah, dan kuning di atas tampah bambu">
+            <img class="tampah__foto" data-slide="1" src="img/kue-cincin.jpg" alt="Kue cincin bulat berlubang, cokelat keemasan, di atas tampah bambu">
+            <img class="tampah__foto" data-slide="2" src="img/wajit-original-bulat.jpg" alt="Wajit original cokelat dibungkus kertas di atas piring tanah liat">
+            <img class="tampah__foto tampah__foto--diam" data-slide="3" src="img/jamu-kunyit-asem.jpg" alt="Sebotol jamu kunyit asem">
+          </div>
+          <div class="hero__bayangan" aria-hidden="true"></div>
+        </div>
+
+        <!-- KANAN: judul miring + tombol pilihan produk -->
+        <div class="hero__samping">
+          <h2 class="judul-miring">Dibuat Tangan, Rasanya Turun-temurun</h2>
+          <p>Kue tradisional buatan Teh Ida di Cimande. Bisa beli satuan, atau pesan untuk hajatan, arisan, dan oleh-oleh.</p>
+
+          <div class="thumbs" aria-label="Pilih produk">
+            <button class="thumb aktif" data-slide="0" data-warna="#DDEFC6" aria-label="Lihat Wajit Aneka Rasa Buah" aria-pressed="true"><img src="img/wajit-aneka-rasa.jpg" alt=""></button>
+            <button class="thumb" data-slide="1" data-warna="#F8D2B8" aria-label="Lihat Kue Cincin" aria-pressed="false"><img src="img/kue-cincin.jpg" alt=""></button>
+            <button class="thumb" data-slide="2" data-warna="#F6DDB0" aria-label="Lihat Wajit Original" aria-pressed="false"><img src="img/wajit-original-bulat.jpg" alt=""></button>
+            <button class="thumb" data-slide="3" data-warna="#FFEAA8" aria-label="Lihat Jamu Kunyit Asem" aria-pressed="false"><img src="img/jamu-kunyit-asem.jpg" alt=""></button>
+          </div>
+
+          <p class="hitung"><span class="hitung__nomor" id="nomorSlide">01</span> / 04 <span id="namaSlide">Wajit Aneka Rasa Buah</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pita kuning yang berjalan -->
+    <div class="pita" aria-hidden="true">
+      <div class="marquee marquee--pita">
+        <span>Dodol / Balapulang • Kue Cincin • Geplak • Wajit Aneka Rasa Buah • Jamu Kunyit Asem • Terima Pesanan Hajatan &amp; Arisan • </span>
+        <span>Dodol / Balapulang • Kue Cincin • Geplak • Wajit Aneka Rasa Buah • Jamu Kunyit Asem • Terima Pesanan Hajatan &amp; Arisan • </span>
+      </div>
+    </div>
+
+    <!-- ===================== MENU: "MENJUAL" ===================== -->
+    <section class="bagian" id="menu">
+      <div class="container">
+        <div class="bagian__kepala muncul">
+          <p class="kicker">Menjual</p>
+          <h2 class="bagian__judul">Kue tradisional pilihan Teh Ida</h2>
+        </div>
+
+        <!-- Isi kartu diganti otomatis dari tabel dapoer_menu (kategori kue) di Supabase.
+             Isi di bawah ini cadangan kalau database tidak bisa dihubungi. -->
+        <div class="kartu-grid" id="daftarKue">
+          <article class="kartu muncul">
+            <!-- Foto dodol belum ada: kotak ini nanti diganti <img src="img/dodol-balapulang.jpg"> -->
+            <div class="kartu__foto kartu__foto--kosong"><span>Foto dodol menyusul</span></div>
+            <div class="kartu__isi">
+              <h3><span class="centang" aria-hidden="true"></span>Dodol / Balapulang</h3>
+              <p>Manis legit, kenyal, dibungkus satu per satu.</p>
+              <a href="#pesan" class="kartu__link" data-pilih="Dodol / Balapulang">Pesan ini</a>
+            </div>
+          </article>
+
+          <article class="kartu muncul">
+            <div class="kartu__foto"><img src="img/kue-cincin.jpg" alt="Kue cincin bulat berlubang di tengah" loading="lazy"></div>
+            <div class="kartu__isi">
+              <h3><span class="centang" aria-hidden="true"></span>Kue Cincin</h3>
+              <p>Bulat, tengahnya bolong, cokelat keemasan.</p>
+              <a href="#pesan" class="kartu__link" data-pilih="Kue Cincin">Pesan ini</a>
+            </div>
+          </article>
+
+          <article class="kartu muncul">
+            <!-- Foto geplak belum ada: kotak ini nanti diganti <img src="img/geplak.jpg"> -->
+            <div class="kartu__foto kartu__foto--kosong"><span>Foto geplak menyusul</span></div>
+            <div class="kartu__isi">
+              <h3><span class="centang" aria-hidden="true"></span>Geplak</h3>
+              <p>Geplak warna-warni, manis dan legit.</p>
+              <a href="#pesan" class="kartu__link" data-pilih="Geplak">Pesan ini</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WAJIT ANEKA RASA BUAH ===================== -->
+    <section class="bagian bagian--hijau" id="wajit">
+      <div class="container wajit">
+        <div class="wajit__teks muncul">
+          <p class="kicker">Menu andalan</p>
+          <h2 class="bagian__judul">Wajit Aneka Rasa Buah</h2>
+          <p class="bagian__deskripsi">Pilih rasanya, lalu lihat fotonya di samping.</p>
+
+          <!-- Daftar rasa 2 kolom. Setiap tombol mengganti foto. -->
+          <ul class="rasa-list" id="daftarRasa">
+            <li><button class="rasa aktif" data-foto="img/wajit-original.jpg" data-alt="Wajit rasa original" aria-pressed="true"><span class="centang" aria-hidden="true"></span>Original</button></li>
+            <li><button class="rasa" data-foto="img/wajit-sirsak.jpg" data-alt="Wajit rasa sirsak" aria-pressed="false"><span class="centang" aria-hidden="true"></span>Sirsak</button></li>
+            <li><button class="rasa" data-foto="img/wajit-tomat.jpg" data-alt="Wajit rasa tomat" aria-pressed="false"><span class="centang" aria-hidden="true"></span>Tomat</button></li>
+            <li><button class="rasa" data-foto="img/wajit-nanas.jpg" data-alt="Wajit rasa nanas" aria-pressed="false"><span class="centang" aria-hidden="true"></span>Nanas</button></li>
+            <li><button class="rasa" data-foto="img/wajit-durian.jpg" data-alt="Wajit rasa durian" aria-pressed="false"><span class="centang" aria-hidden="true"></span>Durian</button></li>
+            <li><a class="rasa rasa--lain" href="#pesan" data-pilih="Wajit rasa lain"><span class="centang" aria-hidden="true"></span>Dll, tanya dulu</a></li>
+          </ul>
+        </div>
+
+        <figure class="wajit__foto muncul">
+          <img id="fotoWajit" src="img/wajit-original.jpg" alt="Wajit rasa original" loading="lazy">
+          <figcaption id="labelWajit">Original</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== + JAMU KUNYIT ASEM ===================== -->
+    <section class="bagian" id="jamu">
+      <div class="container jamu muncul">
+        <div class="jamu__foto"><img src="img/jamu-kunyit-asem.jpg" alt="Sebotol jamu kunyit asem berwarna kuning" loading="lazy"></div>
+        <div class="jamu__teks">
+          <p class="jamu__plus"><span class="plus" aria-hidden="true">+</span> Menu tambahan</p>
+          <h2 class="bagian__judul">Jamu Kunyit Asem</h2>
+          <p class="bagian__deskripsi">Minuman kuning segar dari kunyit dan asam jawa, dalam botol siap minum. Enak diminum dingin, menemani kue-kue manis.</p>
+          <a href="#pesan" class="btn btn--utama buka-wa" data-pilih="Jamu Kunyit Asem" data-qr="img/qr-whatsapp-jamu.png">Pesan Jamu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CERITA / PROSES ===================== -->
+    <section class="bagian bagian--krem" id="cerita">
+      <div class="container cerita">
+        <div class="cerita__foto muncul"><img src="img/proses-mengaduk.jpg" alt="Adonan wajit cokelat diaduk di wajan" loading="lazy"></div>
+        <div class="cerita__teks muncul">
+          <p class="kicker">Dari dapur Teh Ida</p>
+          <h2 class="bagian__judul">Diaduk sabar sampai legit</h2>
+          <p class="bagian__deskripsi">Adonan dodol dan wajit diaduk lama di wajan sampai kental dan mengilap, lalu dibungkus satu per satu dengan tangan.</p>
+          <ul class="poin">
+            <li>Dibuat tangan di Cimande</li>
+            <li>Dibungkus satu per satu</li>
+            <li>Terima pesanan hajatan, arisan, dan oleh-oleh</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CARA PESAN + FORM ===================== -->
+    <section class="bagian" id="pesan">
+      <div class="container">
+        <div class="bagian__kepala muncul">
+          <p class="kicker">Cara pesan</p>
+          <h2 class="bagian__judul">Tiga langkah, langsung ke WhatsApp</h2>
+        </div>
+
+        <ol class="langkah muncul">
+          <li><span class="langkah__no">1</span><h3>Pilih menu</h3><p>Isi form di bawah: menu, jumlah, dan tanggal ambil.</p></li>
+          <li><span class="langkah__no">2</span><h3>Kirim ke WhatsApp</h3><p>Pesanan otomatis tersusun jadi pesan WhatsApp ke Teh Ida.</p></li>
+          <li><span class="langkah__no">3</span><h3>Ambil atau diantar</h3><p>Teh Ida membalas untuk konfirmasi harga dan waktu.</p></li>
+        </ol>
+
+        <!-- Untuk sekarang form dikirim lewat JavaScript ke WhatsApp.
+             Nanti di tahap PHP, form ini dikirim ke pesan.php dan disimpan di database. -->
+        <form class="form muncul" id="formPesan" novalidate>
+          <div class="form__baris">
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="nama" placeholder="Nama Anda" required>
+          </div>
+          <div class="form__baris">
+            <label for="menuPilih">Menu</label>
+            <select id="menuPilih" name="menu" required>
+              <option value="">Pilih menu</option>
+              <option>Dodol / Balapulang</option>
+              <option>Kue Cincin</option>
+              <option>Geplak</option>
+              <option>Wajit Original</option>
+              <option>Wajit Sirsak</option>
+              <option>Wajit Tomat</option>
+              <option>Wajit Nanas</option>
+              <option>Wajit Durian</option>
+              <option>Wajit rasa lain</option>
+              <option>Jamu Kunyit Asem</option>
+            </select>
+          </div>
+          <div class="form__baris form__baris--setengah">
+            <label for="jumlah">Jumlah</label>
+            <input type="text" id="jumlah" name="jumlah" placeholder="mis. 50 bungkus / 2 botol" required>
+          </div>
+          <div class="form__baris form__baris--setengah">
+            <label for="tanggal">Tanggal ambil</label>
+            <input type="date" id="tanggal" name="tanggal">
+          </div>
+          <div class="form__baris">
+            <label for="catatan">Catatan (opsional)</label>
+            <textarea id="catatan" name="catatan" rows="3" placeholder="mis. untuk hajatan, minta diantar"></textarea>
+          </div>
+          <p class="form__pesan" id="pesanForm" role="status"></p>
+          <button type="submit" class="btn btn--utama btn--penuh">
+            Kirim Pesanan lewat WhatsApp
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== ALAMAT ===================== -->
+    <section class="bagian bagian--hijau" id="alamat">
+      <div class="container alamat muncul">
+        <svg class="alamat__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div>
+          <h2 class="alamat__judul">Alamat</h2>
+          <p class="alamat__teks">Patokan: Saung Penca Silat Cimande</p>
+        </div>
+        <a class="btn btn--garis" href="https://www.google.com/maps/search/?api=1&amp;query=Saung+Penca+Silat+Cimande" target="_blank" rel="noopener">Buka di Google Maps</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__isi">
+      <p class="footer__logo">DAPOER Tradisional <em>Teh Ida</em></p>
+      <div class="sosmed">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.4 4.4 5 4.6"/></svg></a>
+        <a href="#pesan" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8.2 18.8z"/></svg></a>
+      </div>
+      <p class="footer__kecil">© <span id="tahun">2026</span> Dapoer Tradisional Teh Ida · Cimande, Bogor</p>
+    </div>
+  </footer>
+
+  <!-- ===================== POP-UP QR WHATSAPP =====================
+       Muncul saat tombol dengan class "buka-wa" ditekan.
+       <dialog> adalah elemen bawaan HTML untuk jendela pop-up. -->
+  <dialog class="modal-wa" id="modalWa" aria-labelledby="judulModalWa">
+    <div class="modal-wa__isi">
+      <button class="modal-wa__tutup" id="tutupModalWa" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <p class="kicker">Pesan lewat WhatsApp</p>
+      <h2 class="modal-wa__judul" id="judulModalWa">Scan untuk chat Teh Ida</h2>
+      <p class="modal-wa__menu" id="menuModalWa"></p>
+
+      <!-- QR berisi link wa.me + pesan otomatis. qr-whatsapp.png = pesan umum, qr-whatsapp-jamu.png = pesan jamu.
+           Kalau isi pesan diganti, QR-nya harus dibuat ulang. -->
+      <img class="modal-wa__qr" id="qrModalWa" src="img/qr-whatsapp.png" alt="QR code WhatsApp Dapoer Tradisional Teh Ida" width="480" height="480">
+      <p class="modal-wa__nomor">0895-3092-6670</p>
+      <p class="modal-wa__pesan">Pesan otomatis: <q id="pesanModalWa">Halo, saya mau order, masih ada?</q></p>
+
+      <p class="modal-wa__catatan">Buka web ini dari HP? Tidak perlu scan, langsung tekan tombol di bawah.</p>
+      <a class="btn btn--utama btn--penuh" id="linkWa" href="https://wa.me/6289530926670?text=Halo%2C%20saya%20mau%20order%2C%20masih%20ada%3F" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8.2 18.8z"/></svg>
+        Buka WhatsApp
+      </a>
+      <a class="modal-wa__form" id="keFormPesan" href="#pesan">atau isi form pesanan dulu</a>
+    </div>
+  </dialog>
+
+  <!-- JavaScript ditaruh paling bawah supaya HTML dimuat dulu.
+       Urutannya penting: library Supabase -> alamat database -> kode web -->
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
