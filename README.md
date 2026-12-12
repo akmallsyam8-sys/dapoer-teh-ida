@@ -19,13 +19,23 @@ Wajit Aneka Rasa Buah (Original, Sirsak, Tomat, Nanas, Durian, dll), dan Jamu Ku
 Buka Supabase → Table Editor → `dapoer_menu`. Isi kolom `harga` (angka, mis. `15000`) dan `satuan`
 (mis. `bungkus`). Ubah `aktif` jadi `false` untuk menyembunyikan menu. Web langsung ikut berubah.
 
-## Melihat pesanan
+## Panel admin (khusus admin)
 
-Supabase → Table Editor → `dapoer_pesanan` (urutkan kolom `dibuat`). Ubah `status` jadi
-`diproses` / `selesai` / `batal`. Pengunjung web tidak bisa membaca tabel ini.
+Buka `/admin.html` (tidak ditautkan dari web publik, tidak diindeks Google).
+
+- **Pesanan:** ringkasan per status, filter, ubah status (baru → diproses → selesai / batal), hapus.
+  Otomatis diperbarui tiap 30 detik.
+- **Menu & harga:** isi harga + satuan, sembunyikan/tampilkan menu, tambah menu baru.
+- **Siapa yang boleh:** hanya email di tabel `dapoer_admin` yang sudah dikonfirmasi.
+  Pendaftaran akun dari email lain ditolak oleh database.
+- **Pertama kali:** buka `/admin.html` → "Pertama kali? Buat kata sandi admin" → konfirmasi lewat email
+  → kembali dan masuk.
+- **Tambah admin baru:** jalankan di Supabase SQL Editor:
+  `insert into public.dapoer_admin (email) values ('email@contoh.com');`
 
 ## Keamanan
 
 - `js/config.js` hanya berisi kunci **publishable** (memang boleh publik). Jangan pernah menaruh
   kunci `service_role` / secret di repo ini.
-- Aturan RLS di `database/schema.sql`: publik hanya bisa membaca menu dan menambah pesanan.
+- Aturan RLS di `database/schema.sql`: publik hanya bisa membaca menu dan menambah pesanan;
+  hanya admin yang bisa membaca, mengubah, dan menghapus pesanan serta mengubah menu.

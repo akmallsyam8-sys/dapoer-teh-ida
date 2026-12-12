@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Halaman khusus admin: jangan ditampilkan di Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — DAPOER Tradisional Teh Ida</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Pakai warna & tombol dari web utama, ditambah gaya khusus admin -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+  <header class="admin-header">
+    <div class="container admin-header__isi">
+      <a href="index.html" class="logo">
+        <svg class="logo__ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C10 3 4 9 4 17c0 1.5.3 2.8.8 4C14 21 20 14 20 3z"/><path class="logo__urat" d="M5 21C8 15 12 11 17 7"/></svg>
+        <span class="logo__teks">
+          <span class="logo__kecil">Panel Admin</span>
+          <span class="logo__besar">Teh Ida</span>
+        </span>
+      </a>
+      <div class="admin-akun" id="infoAkun" hidden>
+        <span id="emailAkun"></span>
+        <button type="button" class="btn btn--garis btn--kecil-garis" id="tombolKeluar">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+
+    <!-- Tampil sebentar saat memeriksa login -->
+    <p class="admin-memuat" id="panelMemuat">Memeriksa akun...</p>
+
+    <!-- ===================== 1. MASUK ===================== -->
+    <section class="admin-kartu admin-sempit" id="panelMasuk" hidden>
+      <p class="kicker">Khusus admin</p>
+      <h1 class="admin-judul">Masuk ke panel admin</h1>
+
+      <form class="admin-form" id="formMasuk" novalidate>
+        <label for="emailMasuk">Email</label>
+        <input type="email" id="emailMasuk" autocomplete="username" required>
+        <label for="sandiMasuk">Kata sandi</label>
+        <input type="password" id="sandiMasuk" autocomplete="current-password" required>
+        <button type="submit" class="btn btn--utama btn--penuh">Masuk</button>
+      </form>
+      <p class="admin-pesan" id="pesanMasuk" role="status"></p>
+      <button type="button" class="admin-link" id="tombolLupa">Lupa kata sandi?</button>
+
+      <details class="admin-pertama">
+        <summary>Pertama kali? Buat kata sandi admin</summary>
+        <p class="admin-catatan">Hanya email yang terdaftar sebagai admin yang bisa membuat akun. Setelah itu, buka email konfirmasi dari Supabase, lalu kembali ke halaman ini untuk masuk.</p>
+        <form class="admin-form" id="formDaftar" novalidate>
+          <label for="emailDaftar">Email admin</label>
+          <input type="email" id="emailDaftar" autocomplete="username" required>
+          <label for="sandiDaftar">Kata sandi baru (minimal 8 karakter)</label>
+          <input type="password" id="sandiDaftar" autocomplete="new-password" minlength="8" required>
+          <label for="sandiDaftar2">Ulangi kata sandi</label>
+          <input type="password" id="sandiDaftar2" autocomplete="new-password" minlength="8" required>
+          <button type="submit" class="btn btn--garis btn--penuh">Buat akun admin</button>
+        </form>
+        <p class="admin-pesan" id="pesanDaftar" role="status"></p>
+      </details>
+    </section>
+
+    <!-- ===================== 2. KATA SANDI BARU (dari link "lupa kata sandi") ===================== -->
+    <section class="admin-kartu admin-sempit" id="panelSandiBaru" hidden>
+      <p class="kicker">Atur ulang</p>
+      <h1 class="admin-judul">Buat kata sandi baru</h1>
+      <form class="admin-form" id="formSandiBaru" novalidate>
+        <label for="sandiBaru">Kata sandi baru (minimal 8 karakter)</label>
+        <input type="password" id="sandiBaru" autocomplete="new-password" minlength="8" required>
+        <button type="submit" class="btn btn--utama btn--penuh">Simpan kata sandi</button>
+      </form>
+      <p class="admin-pesan" id="pesanSandiBaru" role="status"></p>
+    </section>
+
+    <!-- ===================== 3. BUKAN ADMIN ===================== -->
+    <section class="admin-kartu admin-sempit" id="panelBukanAdmin" hidden>
+      <h1 class="admin-judul">Akun ini bukan admin</h1>
+      <p class="admin-catatan">Email ini belum terdaftar sebagai admin, atau belum dikonfirmasi lewat email.</p>
+      <button type="button" class="btn btn--garis" id="tombolKeluar2">Keluar</button>
+    </section>
+
+    <!-- ===================== 4. DASHBOARD ===================== -->
+    <section id="panelDashboard" hidden>
+      <div class="admin-tab" role="tablist" aria-label="Bagian admin">
+        <button type="button" class="admin-tab__tombol aktif" role="tab" aria-selected="true" data-tab="tabPesanan">Pesanan</button>
+        <button type="button" class="admin-tab__tombol" role="tab" aria-selected="false" data-tab="tabMenu">Menu &amp; harga</button>
+      </div>
+
+      <!-- 4a. PESANAN -->
+      <div id="tabPesanan" role="tabpanel">
+        <div class="ringkasan" id="ringkasan">
+          <button type="button" class="ringkasan__item aktif" data-filter="semua"><span class="ringkasan__angka" id="jumlahSemua">0</span>Semua</button>
+          <button type="button" class="ringkasan__item" data-filter="baru"><span class="ringkasan__angka" id="jumlahBaru">0</span>Baru</button>
+          <button type="button" class="ringkasan__item" data-filter="diproses"><span class="ringkasan__angka" id="jumlahDiproses">0</span>Diproses</button>
+          <button type="button" class="ringkasan__item" data-filter="selesai"><span class="ringkasan__angka" id="jumlahSelesai">0</span>Selesai</button>
+          <button type="button" class="ringkasan__item" data-filter="batal"><span class="ringkasan__angka" id="jumlahBatal">0</span>Batal</button>
+        </div>
+
+        <div class="admin-alat">
+          <p class="admin-catatan" id="waktuMuat">Belum dimuat</p>
+          <button type="button" class="btn btn--garis btn--kecil-garis" id="tombolMuatUlang">Muat ulang</button>
+        </div>
+
+        <div class="daftar-pesanan" id="daftarPesanan"></div>
+      </div>
+
+      <!-- 4b. MENU & HARGA -->
+      <div id="tabMenu" role="tabpanel" hidden>
+        <p class="admin-catatan">Ubah harga atau sembunyikan menu, lalu tekan Simpan di baris itu. Harga kosong = tampil "tanya harga" di web.</p>
+        <div class="daftar-menu" id="daftarMenu"></div>
+
+        <details class="admin-kartu admin-tambah">
+          <summary>+ Tambah menu baru</summary>
+          <form class="admin-form admin-form--grid" id="formTambahMenu" novalidate>
+            <div><label for="menuNama">Nama</label><input id="menuNama" required maxlength="80"></div>
+            <div><label for="menuKategori">Kategori</label>
+              <select id="menuKategori"><option value="kue">Kue</option><option value="wajit">Wajit</option><option value="minuman">Minuman</option></select></div>
+            <div><label for="menuHarga">Harga (Rp)</label><input id="menuHarga" type="number" min="0" step="500"></div>
+            <div><label for="menuSatuan">Satuan</label><input id="menuSatuan" maxlength="30" placeholder="bungkus / botol"></div>
+            <div class="lebar"><label for="menuDeskripsi">Deskripsi</label><input id="menuDeskripsi" maxlength="300"></div>
+            <div class="lebar"><label for="menuFoto">Foto (alamat file)</label><input id="menuFoto" placeholder="img/nama-foto.jpg"></div>
+            <div class="lebar"><button type="submit" class="btn btn--utama">Tambah menu</button></div>
+          </form>
+          <p class="admin-pesan" id="pesanTambahMenu" role="status"></p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Urutan penting: library Supabase -> alamat database -> kode admin -->
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+/* =========================================================
+   admin.css — gaya khusus panel admin
+   Warna, font, dan tombol diambil dari style.css (variabel :root)
+   ========================================================= */
+
+[hidden] { display: none !important; }
+
+body.admin { background: var(--latar); }
+
+.admin-header { background: var(--putih); box-shadow: 0 4px 20px rgba(30, 77, 43, .06); }
+.admin-header__isi { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; flex-wrap: wrap; }
+.admin-akun { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--hijau-teks); }
+
+.admin-main { padding-top: 36px; padding-bottom: 80px; }
+.admin-memuat { text-align: center; color: var(--hijau-teks); padding: 60px 0; }
+
+.admin-kartu {
+  background: var(--putih);
+  border-radius: var(--radius);
+  padding: clamp(22px, 4vw, 36px);
+  box-shadow: 0 12px 34px rgba(30, 77, 43, .08);
+}
+.admin-sempit { max-width: 460px; margin: 20px auto; }
+.admin-judul { font-family: var(--font-judul); font-weight: 500; font-size: 32px; margin-bottom: 20px; }
+.admin-catatan { color: var(--hijau-teks); font-size: 14px; margin: 0 0 12px; }
+
+.admin-form { display: flex; flex-direction: column; gap: 6px; }
+.admin-form label { font-weight: 600; font-size: 14px; margin-top: 8px; }
+.admin-form input, .admin-form select, .menu-baris input, .menu-baris select, .pesanan__status {
+  font-family: var(--font-teks);
+  font-size: 16px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--garis);
+  background: var(--latar);
+  color: var(--hijau-tua);
+}
+.admin-form input:focus, .admin-form select:focus, .menu-baris input:focus, .pesanan__status:focus { outline: none; border-color: var(--hijau-tua); }
+.admin-form .btn { margin-top: 16px; }
+.admin-form--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.admin-form--grid > div { display: flex; flex-direction: column; gap: 4px; }
+.admin-form--grid .lebar { grid-column: 1 / -1; }
+
+.admin-pesan { min-height: 1.4em; margin: 12px 0 0; font-weight: 500; color: #B5402A; }
+.admin-pesan.ok { color: var(--hijau-label); }
+
+.admin-link { background: none; border: none; padding: 8px 0; color: var(--hijau-tua); text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; }
+.admin-pertama { margin-top: 18px; border-top: 1px solid var(--garis); padding-top: 14px; }
+.admin-pertama summary, .admin-tambah summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+
+.btn--kecil-garis { min-height: 40px; padding: 0 18px; font-size: 14px; }
+
+/* Tab */
+.admin-tab { display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 2px solid var(--garis); }
+.admin-tab__tombol {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font-teks); font-size: 16px; font-weight: 500; color: var(--hijau-teks);
+  padding: 12px 18px; border-bottom: 3px solid transparent; margin-bottom: -2px;
+}
+.admin-tab__tombol.aktif { color: var(--hijau-tua); border-color: var(--kunyit); font-weight: 600; }
+
+/* Ringkasan status */
+.ringkasan { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.ringkasan__item {
+  background: var(--putih); border: 2px solid transparent; border-radius: 18px;
+  padding: 14px 10px; cursor: pointer; font-family: var(--font-teks); font-size: 14px; color: var(--hijau-teks);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.ringkasan__item.aktif { border-color: var(--hijau-tua); color: var(--hijau-tua); }
+.ringkasan__angka { font-family: var(--font-judul); font-size: 30px; color: var(--hijau-tua); line-height: 1.1; }
+
+.admin-alat { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 14px; }
+.admin-alat .admin-catatan { margin: 0; }
+
+/* Kartu pesanan */
+.daftar-pesanan { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.pesanan {
+  background: var(--putih); border-radius: 20px; padding: 20px;
+  border-left: 6px solid var(--garis); display: flex; flex-direction: column; gap: 8px;
+}
+.pesanan[data-status="baru"] { border-left-color: var(--kunyit); }
+.pesanan[data-status="diproses"] { border-left-color: #6FA8C9; }
+.pesanan[data-status="selesai"] { border-left-color: var(--hijau-label); }
+.pesanan[data-status="batal"] { border-left-color: #C9A6A0; opacity: .75; }
+.pesanan__atas { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.pesanan__nama { font-family: var(--font-judul); font-size: 22px; font-weight: 500; }
+.pesanan__waktu { font-size: 13px; color: var(--hijau-teks); white-space: nowrap; }
+.pesanan__menu { font-weight: 600; margin: 0; }
+.pesanan__detail { margin: 0; font-size: 14px; color: var(--hijau-teks); }
+.pesanan__bawah { display: flex; gap: 10px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+.pesanan__status { min-height: 42px; flex: 1 1 140px; }
+.tombol-hapus { background: none; border: 2px solid #E6C5BE; color: #A23A26; border-radius: 999px; min-height: 42px; padding: 0 16px; cursor: pointer; font: inherit; font-size: 14px; }
+.tombol-hapus.yakin { background: #A23A26; border-color: #A23A26; color: var(--putih); }
+.daftar-kosong { grid-column: 1 / -1; text-align: center; color: var(--hijau-teks); padding: 40px 0; }
+
+/* Baris menu */
+.daftar-menu { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 24px; }
+.menu-baris {
+  background: var(--putih); border-radius: 18px; padding: 14px 18px;
+  display: grid; grid-template-columns: minmax(160px, 1.4fr) 130px 120px auto auto auto; gap: 12px; align-items: center;
+}
+.menu-baris__nama { font-weight: 600; }
+.menu-baris__nama small { display: block; font-weight: 400; color: var(--hijau-teks); font-size: 13px; }
+.menu-baris input { min-height: 42px; width: 100%; }
+.menu-baris label.aktif-cek { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.menu-baris label.aktif-cek input { width: 20px; min-height: 20px; accent-color: var(--hijau-tua); }
+.menu-baris .btn { min-height: 42px; padding: 0 18px; font-size: 14px; }
+.menu-baris__info { font-size: 13px; color: var(--hijau-label); min-width: 70px; }
+
+@media (max-width: 760px) {
+  .ringkasan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .menu-baris { grid-template-columns: 1fr 1fr; }
+  .menu-baris__nama { grid-column: 1 / -1; }
+  .admin-form--grid { grid-template-columns: 1fr; }
+}
