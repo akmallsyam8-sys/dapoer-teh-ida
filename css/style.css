@@ -592,6 +592,8 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .footer__logo { margin: 0; font-family: var(--font-judul); font-size: 26px; }
 .footer__logo em { color: var(--kunyit); }
 .footer__kecil { flex: 1 1 100%; margin: 0; font-size: 14px; color: #BFD3A8; }
+.footer__admin { color: #BFD3A8; text-underline-offset: 3px; }
+.footer__admin:hover { color: var(--kunyit); }
 .sosmed { display: flex; gap: 12px; }
 .sosmed a {
   width: 46px; height: 46px;
